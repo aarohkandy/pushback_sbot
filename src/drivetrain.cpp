@@ -27,6 +27,20 @@ int SbotDrivetrain::applyDeadzone(int value) const {
     return value;
 }
 
+int SbotDrivetrain::applyCurve(int value) const {
+    if (!SBOT_USE_SQUARED_CURVE) return value;
+
+    // Normalize to [-1, 1] and apply a squared curve that preserves sign.
+    double normalized = value / 127.0;
+    double squared = normalized * std::abs(normalized);
+
+    // Blend between linear and squared response per SBOT_CURVE_SCALING
+    // (1.0 = full squared curve, 0.5 = halfway between linear and squared).
+    double blended = normalized * (1.0 - SBOT_CURVE_SCALING) + squared * SBOT_CURVE_SCALING;
+
+    return static_cast<int>(blended * 127.0);
+}
+
 int SbotDrivetrain::applySlewRate(int current, int target, int max_change) const {
     int delta = target - current;
     

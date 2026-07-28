@@ -2146,30 +2146,27 @@ static void sbot_run_skills_auto() {
 
 static const char* sbot_mode_name(int idx) {
     static const char* mode_names[] = {
-        "DISABLED",     // 0
-        "Red Left",     // 1
-        "Red Right",    // 2
-        "Blue Left",    // 3
-        "Blue Right",   // 4
-        "Red Left (Solo AWP)",   // 5
-        "Red Right (Solo AWP)",  // 6
-        "Blue Left (Solo AWP)",  // 7
-        "Blue Right (Solo AWP)", // 8
-        "Skills",                // 9
-        "Test: Sweep->Low Goal", // 10
-        "Test: Drive",           // 11
-        "Test: Turn",            // 12
-        "Test: Intake",          // 13
-        "Test: Indexer",         // 14
-        "Test: Drive Short", // 15
-        "Test: LowGoal (custom start)", // 16
-        "Test: Pose Monitor (x,y,th)", // 17
-        "Test: Follow Path (LemLib follow)", // 18
-        "Test: Pose Finder (x0 line, 90deg)", // 19
-        "Test: Drive Forward 2in" // 20
+        "DISABLED",              // 0
+        "Left",                  // 1
+        "Right",                 // 2
+        "Red Left (Solo AWP)",   // 3
+        "Blue Left (Solo AWP)",  // 4
+        "Blue Right (Solo AWP)", // 5
+        "Skills",                // 6
+        "Test: Sweep->Low Goal", // 7
+        "Test: Drive",           // 8
+        "Test: Turn",            // 9
+        "Test: Intake",          // 10
+        "Test: Indexer",         // 11
+        "Test: Drive Short",     // 12
+        "Test: LowGoal (custom start)",      // 13
+        "Test: Pose Monitor (x,y,th)",       // 14
+        "Test: Follow Path (LemLib follow)", // 15
+        "Test: Pose Finder (x0 line, 90deg)",// 16
+        "Test: Drive Forward 2in"            // 17
     };
 
-    if (idx < 0 || idx > 20) return "<invalid>";
+    if (idx < 0 || idx > 17) return "<invalid>";
     return mode_names[idx];
 }
 
@@ -2250,7 +2247,7 @@ void SbotAutoSelector::handleInput() {
     bool right_pressed = sbot_master->get_digital_new_press(SBOT_AUTO_NEXT_BTN);
     bool a_pressed = sbot_master->get_digital_new_press(SBOT_AUTO_CONFIRM_BTN);
 
-    const int max_index = 20; // 0..20
+    const int max_index = 17; // 0..17
 
     if (!mode_confirmed) {
         if (left_pressed) {
@@ -2319,7 +2316,7 @@ void SbotAutoSelector::forceDisplayRefresh() {
 
 void SbotAutoSelector::simulateLeftButton() {
     printf("SELECTOR: [SIMULATED] LEFT button press\n");
-    const int max_index = 20;
+    const int max_index = 17;
     if (!mode_confirmed) {
         selector_position--;
         if (selector_position < 0) selector_position = max_index;
@@ -2331,7 +2328,7 @@ void SbotAutoSelector::simulateLeftButton() {
 
 void SbotAutoSelector::simulateRightButton() {
     printf("SELECTOR: [SIMULATED] RIGHT button press\n");
-    const int max_index = 20;
+    const int max_index = 17;
     if (!mode_confirmed) {
         selector_position++;
         if (selector_position > max_index) selector_position = 0;
